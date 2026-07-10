@@ -40,8 +40,15 @@ export function SolutionGuideSection() {
                   <strong>{item.solution}</strong>
                   <span>{t.solutionGuide.technologiesLabel}</span>
                   <small>{item.tech}</small>
+                  {"note" in item && item.note ? <p>{item.note}</p> : null}
                 </div>
-                <ArrowRight className="solution-guide-arrow" size={17} aria-hidden="true" />
+                <div className="solution-guide-next">
+                  <span>{t.solutionGuide.nextAction}</span>
+                  <a className="solution-guide-action ds-button ds-button-secondary" href={item.actionHref} aria-label={`${item.actionLabel}: ${item.title}`}>
+                    {item.actionLabel}
+                    <ArrowRight size={15} aria-hidden="true" />
+                  </a>
+                </div>
               </Reveal>
             );
           })}
