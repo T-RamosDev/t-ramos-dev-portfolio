@@ -8,50 +8,71 @@ const guideIcons = [LayoutTemplate, PackageSearch, Handshake, Zap, RefreshCw];
 
 export function SolutionGuideSection() {
   const t = useContent();
+  const primaryItems = t.solutionGuide.items.slice(0, 3);
+  const secondaryItems = t.solutionGuide.items.slice(3);
+
+  function renderGuideCard(item: (typeof t.solutionGuide.items)[number], index: number, variant: "primary" | "secondary") {
+    const Icon = guideIcons[index] ?? LayoutTemplate;
+    const isPrimary = variant === "primary";
+
+    return (
+      <Reveal className={`solution-guide-card solution-guide-card-${variant} ds-card`} key={item.title} delay={index * 0.035}>
+        <div className="solution-guide-card-top">
+          <div className="solution-guide-icon" aria-hidden="true">
+            <Icon size={18} />
+          </div>
+          <span>{isPrimary ? t.solutionGuide.primaryLabel : t.solutionGuide.secondaryLabel}</span>
+        </div>
+
+        <div className="solution-guide-card-main">
+          <h3>{item.title}</h3>
+          <dl className="solution-guide-details">
+            <div>
+              <dt>{t.solutionGuide.clientNeed}</dt>
+              <dd>{item.problem}</dd>
+            </div>
+            <div>
+              <dt>{t.solutionGuide.recommended}</dt>
+              <dd>{item.solution}</dd>
+            </div>
+            <div>
+              <dt>{t.solutionGuide.bestFor}</dt>
+              <dd>{item.bestFor}</dd>
+            </div>
+            <div>
+              <dt>{t.solutionGuide.technologiesLabel}</dt>
+              <dd>{item.tech}</dd>
+            </div>
+          </dl>
+          {"note" in item && item.note ? <p className="solution-guide-note">{item.note}</p> : null}
+        </div>
+
+        <div className="solution-guide-next">
+          <span>{t.solutionGuide.nextAction}</span>
+          <a
+            className={`solution-guide-action ds-button ${isPrimary ? "ds-button-primary" : "ds-button-secondary"}`}
+            href={item.actionHref}
+            aria-label={`${item.actionLabel}: ${item.title}`}
+          >
+            {item.actionLabel}
+            <ArrowRight size={15} aria-hidden="true" />
+          </a>
+        </div>
+      </Reveal>
+    );
+  }
 
   return (
     <section className="section solution-guide-section" id="solution-guide">
       <div className="shell">
         <SectionHeading eyebrow={t.solutionGuide.eyebrow} title={t.solutionGuide.title} copy={t.solutionGuide.copy} />
-        <div className="solution-guide-grid">
-          {t.solutionGuide.items.map((item, index) => {
-            const Icon = guideIcons[index] ?? LayoutTemplate;
-
-            return (
-              <Reveal className="solution-guide-card ds-card" key={item.title} delay={index * 0.035}>
-                <div className="solution-guide-icon" aria-hidden="true">
-                  <Icon size={18} />
-                </div>
-                <div>
-                  <h3>{item.title}</h3>
-                  <dl className="solution-guide-details">
-                    <div>
-                      <dt>{t.solutionGuide.clientNeed}</dt>
-                      <dd>{item.problem}</dd>
-                    </div>
-                    <div>
-                      <dt>{t.solutionGuide.bestFor}</dt>
-                      <dd>{item.bestFor}</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div className="solution-guide-recommendation">
-                  <span>{t.solutionGuide.recommended}</span>
-                  <strong>{item.solution}</strong>
-                  <span>{t.solutionGuide.technologiesLabel}</span>
-                  <small>{item.tech}</small>
-                  {"note" in item && item.note ? <p>{item.note}</p> : null}
-                </div>
-                <div className="solution-guide-next">
-                  <span>{t.solutionGuide.nextAction}</span>
-                  <a className="solution-guide-action ds-button ds-button-secondary" href={item.actionHref} aria-label={`${item.actionLabel}: ${item.title}`}>
-                    {item.actionLabel}
-                    <ArrowRight size={15} aria-hidden="true" />
-                  </a>
-                </div>
-              </Reveal>
-            );
-          })}
+        <div className="solution-guide-layout">
+          <div className="solution-guide-primary-grid">
+            {primaryItems.map((item, index) => renderGuideCard(item, index, "primary"))}
+          </div>
+          <div className="solution-guide-secondary-grid">
+            {secondaryItems.map((item, index) => renderGuideCard(item, index + primaryItems.length, "secondary"))}
+          </div>
         </div>
       </div>
     </section>
