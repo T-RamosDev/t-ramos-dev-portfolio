@@ -1,58 +1,100 @@
-# T—RAMOS DEV
+# T-RAMOS DEV Portfolio
 
-Portfólio evolutivo da marca pessoal T—RAMOS DEV.
+Official portfolio for **T-RAMOS DEV**, a personal brand focused on modern, responsive, and professional web interfaces.
 
-## Run locally
+The project presents T-RAMOS DEV as a serious web development brand in progress, with clear services, commercial demos, a client-oriented solution guide, and a polished responsive experience.
+
+## Live links
+
+- Live website: [https://tramosdev.codex.app.br/](https://tramosdev.codex.app.br/)
+- Barbearia Aurora demo: [https://tramosdev.codex.app.br/demos/barbearia-aurora/](https://tramosdev.codex.app.br/demos/barbearia-aurora/)
+- Nexa Store demo: [https://tramosdev.codex.app.br/demos/vitrine-afiliados/](https://tramosdev.codex.app.br/demos/vitrine-afiliados/)
+- Repository: [https://github.com/T-RamosDev/t-ramos-dev-portfolio](https://github.com/T-RamosDev/t-ramos-dev-portfolio)
+
+## Main features
+
+- Responsive professional landing page.
+- Commercial project demos for portfolio presentation.
+- Client-focused Solution Guide to help visitors choose the right type of website.
+- Custom language switcher with Portuguese, English, and Spanish.
+- Accessibility and performance-focused structure.
+- Reusable components and modular sections.
+- Static export deployment.
+
+## Commercial demos
+
+### Barbearia Aurora
+
+A fictional premium barbershop landing page demo created by T-RAMOS DEV for portfolio purposes.
+
+It demonstrates how a local business can present services, differentiators, service area, pricing examples, and a safe simulated appointment call to action.
+
+### Nexa Store
+
+A fictional affiliate/product showcase demo created by T-RAMOS DEV for portfolio purposes.
+
+It demonstrates how products, categories, highlights, and partner-purchase calls to action can be organized without creating a fake checkout, cart, stock system, payment flow, or login.
+
+## Tech stack
+
+- Next.js
+- React
+- TypeScript
+- Tailwind CSS
+- Git/GitHub
+- Static export
+
+## Project structure
+
+```txt
+app/                  Application routes, metadata, demos, and global styles
+components/           Shared UI and application components
+components/sections/  Home page sections
+data/                 Content, translations, and official links
+public/               Public assets and brand images
+scripts/              Local utility and deploy scripts
+```
+
+## Local development
+
+Install dependencies:
 
 ```bash
 pnpm install
+```
+
+Start the development server:
+
+```bash
 pnpm dev
 ```
 
-## Deploy on Netlify
+Create a production build:
 
-Connect the directory that contains `package.json`, `pnpm-lock.yaml`,
-`netlify.toml`, and the `app/` directory. In this workspace, that directory is
-`Portfólio` itself, not its parent folders.
+```bash
+pnpm run build
+```
 
-Netlify settings:
+## Deployment
 
-- Base directory: leave empty when `Portfólio` is the repository root.
-- Build command: `pnpm run build`.
-- Publish directory: `out`.
-- Package manager: pnpm, detected from `pnpm-lock.yaml`.
+This project is configured for static export. The production build generates static files in:
 
-If `Portfólio` is stored inside a larger Git repository, set the Netlify Base
-directory to `Portfólio`. Do not set a `basePath` in Next.js and do not add an
-SPA rewrite to `index.html`. Next.js generates a complete static site in
-`out/`, including `index.html` and `404.html`.
+```txt
+out/
+```
 
-For a manual deploy, run `pnpm run build` first and upload only the generated
-`out/` directory. Uploading the source directory manually does not run the
-Netlify build command.
+For static hosting, publish the contents of `out/`.
 
-## Architecture
+### Safe deploy configuration
 
-- `app/` owns routing, metadata, global tokens, and responsive styling.
-- `components/sections/` contains one module for each page section.
-- `components/ui/` contains the reusable Design System primitives.
-- `components/brand/` contains the vector logo system shared by Hero, Navbar, Footer, and favicon.
-- `components/` contains cross-cutting experiences such as navigation, command palette, and shared motion.
-- `data/content.ts` centraliza o conteúdo em português e os links oficiais, separado da apresentação.
+Real deploy credentials must stay local.
 
-## Design decisions
+- `deploy.config.json` is ignored by Git and must not be committed.
+- `deploy.config.example.json` is a placeholder file that documents the expected shape of the local config.
+- Do not commit passwords, tokens, private keys, host credentials, or private deployment paths.
 
-- The official purple palette is encoded as semantic CSS tokens. Purple is reserved for actions, focus, and progress.
-- The V1 is intentionally dark-only, reducing theme complexity while the brand identity is consolidated.
-- The artificial loading screen was removed because it delayed LCP without improving the experience.
-- Canonical, sitemap, and Open Graph URLs resolve from Netlify build variables; set `NEXT_PUBLIC_SITE_URL` after the official domain is confirmed.
-- Verified platform URLs are centralized in `data/content.ts`; platforms without an official URL remain visible as honest, non-interactive status cards.
-- `app/opengraph-image.tsx` generates the social image at build time with the official palette.
-- Os projetos usam estados honestos — em construção, planejado ou publicado — até existirem cases reais com evidências.
-- As ilustrações são feitas com CSS/SVG, evitando mídia pesada sem sacrificar identidade.
-- Motion respects `prefers-reduced-motion`; essential navigation and content never depend on animation.
-- The page is statically rendered for fast delivery and includes semantic landmarks, structured headings, descriptive labels, keyboard focus states, and a fixed dark brand theme.
-- A paleta de comandos oferece navegação por teclado com `Ctrl/⌘ + K`; filtros só entram quando houver projetos suficientes para justificá-los.
-- O conteúdo desacoplado permite adicionar futuramente uma camada de Libras por seção, com vídeos e transcrições associados a chaves estáveis, sem duplicar a interface.
+## Notes
 
-GitHub e demo permanecem desabilitados até existirem URLs públicas reais para o projeto.
+The portfolio is intentionally honest about the current stage of T-RAMOS DEV. It avoids fictional clients, fake professional experience, fake certificates, and misleading results.
+
+The goal is to show professional care, technical evolution, and a strong foundation for future web projects.
