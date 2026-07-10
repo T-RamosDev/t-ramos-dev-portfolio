@@ -1,0 +1,25 @@
+# dependencies
+/node_modules
+/node_modules.recovery-*
+/.pnpm-store
+
+# next.js
+/.next
+/out
+
+# local files
+.DS_Store
+*.pem
+.env*
+!.env.example
+deploy.config.json
+
+# logs
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts

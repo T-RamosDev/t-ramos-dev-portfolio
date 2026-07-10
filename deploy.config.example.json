@@ -1,0 +1,8 @@
+{
+  "host": "example-host.com",
+  "port": 22,
+  "user": "example-user",
+  "remotePath": "/path/to/public_html",
+  "keyPath": "C:/path/to/private-key",
+  "siteUrl": "https://example-host.com/"
+}
