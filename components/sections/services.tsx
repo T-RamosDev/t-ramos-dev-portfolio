@@ -35,9 +35,10 @@ export function ServicesSection() {
         <div className="services-grid">
           {t.services.items.map((service, index) => {
             const Icon = serviceIcons[index];
+            const serviceType = index < 3 ? "service-card-priority" : "service-card-row";
             return (
               <Reveal key={service.title} delay={index * 0.04}>
-                <SurfaceCard className="service-card">
+                <SurfaceCard className={`service-card ${serviceType}`}>
                   <div className="service-card-top">
                     <Icon size={20} aria-hidden="true" />
                     <span>0{index + 1}</span>
